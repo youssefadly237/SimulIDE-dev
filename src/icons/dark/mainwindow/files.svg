@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="30" height="30" id="svg6662" version="1.1" ns1:version="1.2.2 (b0a8486541, 2022-12-01)" ns2:docname="files.svg">
+  <ns0:defs id="defs6664">
+    <ns0:linearGradient y2="11.02436" y1="3.0069399" x2="0" id="linearGradient1022-8-8-3-0-3-6" gradientUnits="userSpaceOnUse">
+      <ns0:stop id="stop3001-0-9-4-4-8" offset="0" />
+      <ns0:stop id="stop3003-5-6-6-9-3" stop-color="#363636" offset="1" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns2:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns1:pageopacity="0.0" ns1:pageshadow="2" ns1:zoom="15.839192" ns1:cx="29.136587" ns1:cy="22.223356" ns1:document-units="px" ns1:current-layer="capa1" showgrid="false" ns1:showpageshadow="false" ns1:window-width="1920" ns1:window-height="1024" ns1:window-x="0" ns1:window-y="0" ns1:window-maximized="1" ns1:pagecheckerboard="0" ns1:deskcolor="#d1d1d1" />
+  <ns0:metadata id="metadata6667">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g ns1:label="Capa 1" ns1:groupmode="layer" id="capa1" transform="translate(0,-1030.3622)">
+    <ns0:path ns2:nodetypes="cccccccccccccccccc" ns1:connector-curvature="0" d="m 4.343298,1037.3844 h 9.134316 l 3.044773,3.0448 h 9.134315 v 13.7004 l -21.313404,-6e-4 z m 0,-3.0448 -3.044772,3.0448 v 16.7452 l 3.044772,3.0447 h 21.313404 l 3.044772,-3.0447 v -13.7004 l -3.044772,-3.0448 h -7.61193 l -3.044771,-3.0448 z" style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.8;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.52238;marker:none;enable-background:accumulate" id="path3345" />
+  </ns0:g>
+</ns0:svg>

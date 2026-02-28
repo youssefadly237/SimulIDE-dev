@@ -27,6 +27,7 @@
 #include "filewidget.h"
 #include "installer.h"
 #include "utils.h"
+#include "thememanager.h"
 
 MainWindow* MainWindow::m_pSelf = nullptr;
 
@@ -84,7 +85,18 @@ MainWindow::MainWindow()
     setFont( df );
     //----------------------------------------------
 
-    QApplication::setStyle( QStyleFactory::create("Fusion") ); //applyStyle();
+    QApplication::setStyle( QStyleFactory::create("Fusion") );
+
+    m_theme = Theme::Light;
+    if ( m_settings->contains("theme") )
+    {
+        int themeVal = m_settings->value("theme").toInt();
+        m_theme = static_cast<Theme>(themeVal);
+    }
+    ThemeManager::self()->setTheme( m_theme );
+    connect( ThemeManager::self(), &ThemeManager::themeChanged,
+             this, &MainWindow::updateIcons, Qt::UniqueConnection );
+
     createWidgets();
     m_circuitW->newCircuit();
     readSettings();
@@ -271,7 +283,7 @@ void MainWindow::createWidgets()
 
     m_clearButton = new QPushButton( this );
     m_clearButton->setFixedSize( 24*m_fontScale, 24*m_fontScale );
-    m_clearButton->setIcon( QIcon(":/remove.svg") );
+    m_clearButton->setIcon( ThemeManager::self()->icon("remove.svg") );
     m_clearButton->setToolTip( tr("Clear search"));
 
     searchLayout->addWidget( m_clearButton );
@@ -287,9 +299,9 @@ void MainWindow::createWidgets()
     m_components = new ComponentList( m_sidepanel );
     listLayout->addWidget( m_components );
 
-    m_sidepanel->addTab( m_listWidget, QIcon(":/ic2.png")    , "" );
-    m_sidepanel->addTab( m_installer , QIcon(":/complib.svg"), "" );
-    m_sidepanel->addTab( m_fileTree  , QIcon(":/files.svg")  , "" );
+    m_sidepanel->addTab( m_listWidget, ThemeManager::self()->icon("ic2.png")    , "" );
+    m_sidepanel->addTab( m_installer , ThemeManager::self()->icon("complib.svg"), "" );
+    m_sidepanel->addTab( m_fileTree  , ThemeManager::self()->icon("files.svg")  , "" );
 
     m_sidepanel->setTabToolTip( 0, tr("Components") );
     m_sidepanel->setTabToolTip( 1, tr("Libraries") );
@@ -434,5 +446,20 @@ QString MainWindow::getCircFilePath( QString file )
 QSettings* MainWindow::settings() { return m_settings; }
 
 QSettings* MainWindow::compSettings() { return m_compSettings; }
+
+void MainWindow::setTheme( Theme theme )
+{
+    m_theme = theme;
+    ThemeManager::self()->setTheme( theme );
+    m_settings->setValue( "theme", static_cast<int>(theme) );
+}
+
+void MainWindow::updateIcons()
+{
+    m_clearButton->setIcon( ThemeManager::self()->icon("remove.svg") );
+    m_sidepanel->setTabIcon( 0, ThemeManager::self()->icon("ic2.png") );
+    m_sidepanel->setTabIcon( 1, ThemeManager::self()->icon("complib.svg") );
+    m_sidepanel->setTabIcon( 2, ThemeManager::self()->icon("files.svg") );
+}
 
 #include "moc_mainwindow.cpp"

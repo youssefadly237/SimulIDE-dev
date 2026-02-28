@@ -14,6 +14,7 @@
 
 class QTabWidget;
 class QToolBar;
+class QToolButton;
 class CodeEditor;
 class FindReplace;
 
@@ -125,6 +126,10 @@ class EditorWidget : public QWidget, public CompBase
         void addRecentFile( QString filePath );
         void updateRecentFileActions();
 
+    public slots:
+        void updateIcons();
+
+    protected:
         bool maybeSave();
         bool saveFile( QString fileName );
 
@@ -156,6 +161,9 @@ class EditorWidget : public QWidget, public CompBase
         QToolBar* m_findToolBar;
         QToolBar* m_compileToolBar;
         QToolBar* m_debuggerToolBar;
+        
+        QToolButton* m_settingsButton;
+        QToolButton* m_fileButton;
 
         QAction* confEditAct;
         QAction* confFileAct;

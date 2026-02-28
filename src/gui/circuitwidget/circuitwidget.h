@@ -14,6 +14,7 @@
 
 class QSplitter;
 class QLabel;
+class QToolButton;
 class AboutDialog;
 class AppDialog;
 class InfoWidget;
@@ -63,6 +64,9 @@ class CircuitWidget : public QWidget
         void openInfo();
         void about();
 
+    private slots:
+        void updateIcons();
+
     signals:
         void dataAvailable( int uart, const QByteArray &data );
         
@@ -106,6 +110,9 @@ class CircuitWidget : public QWidget
         QAction* infoAct;
         QAction* aboutAct;
         QAction* aboutQtAct;
+        
+        QToolButton* m_fileButton;
+        QToolButton* m_infoButton;
         
         QMenu m_fileMenu;
         QMenu m_infoMenu;

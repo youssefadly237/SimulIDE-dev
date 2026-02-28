@@ -24,11 +24,13 @@ AppDialog::AppDialog( QWidget* parent )
     // App Settings
     m_scale = MainWindow::self()->fontScale();
     language->setCurrentIndex( (int)MainWindow::self()->lang() );
-    language->setFixedWidth( 80*m_scale );
+    language->setFixedWidth( 130*m_scale );
+    theme->setCurrentIndex( (int)MainWindow::self()->theme() );
+    theme->setFixedWidth( 130*m_scale );
     fontName->setCurrentText( MainWindow::self()->defaultFontName() );
-    fontName->setFixedWidth( 80*m_scale );
+    fontName->setFixedWidth( 130*m_scale );
     fontScale->setValue( m_scale );
-    fontScale->setFixedWidth( 80*m_scale );
+    fontScale->setFixedWidth( 100*m_scale );
     userPath->setText( MainWindow::self()->userPath() );
     autoUpdate->setChecked( MainWindow::self()->autoupdate() );
 
@@ -96,13 +98,6 @@ AppDialog::AppDialog( QWidget* parent )
 void AppDialog::on_tabList_currentChanged( int tab )
 {
     if( helpText->isVisible() ) updtHelp();
-
-    switch( tab ) {
-        case 0: setMinimumHeight( 250*m_scale ); setMaximumHeight( 350*m_scale ); break;
-        case 1: setMinimumHeight( 300*m_scale ); setMaximumHeight( 500*m_scale ); break;
-        case 2: setMinimumHeight( 350*m_scale ); setMaximumHeight( 450*m_scale ); break;
-    }
-    adjustSize();
 }
 void AppDialog::updtHelp()
 {
@@ -133,6 +128,11 @@ void AppDialog::updtValues()
 void AppDialog::on_language_currentIndexChanged( int index )
 {
     MainWindow::self()->setLang( (Langs)index );
+}
+
+void AppDialog::on_theme_currentIndexChanged( int index )
+{
+    MainWindow::self()->setTheme( (Theme)index );
 }
 
 void AppDialog::on_fontScale_valueChanged( double scale )

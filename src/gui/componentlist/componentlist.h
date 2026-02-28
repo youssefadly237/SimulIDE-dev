@@ -42,6 +42,7 @@ class ComponentList : public QTreeWidget
         void slotItemClicked( QTreeWidgetItem* item, int );
         void slotContextMenu( const QPoint& );
         void slotManageComponents();
+        void slotThemeChanged( bool isDark );
 
     protected:
         void mousePressEvent( QMouseEvent* event ) override;
@@ -50,6 +51,7 @@ class ComponentList : public QTreeWidget
     private:
         void loadXml( QString xmlFile );
         void addItem( QString caption, TreeItem* catItem, QString icon, QString type );
+        void addItem( QString caption, TreeItem* catItem, QString icon, QString type, QString originalIcon );
         void addItem( QString caption, TreeItem* catItem, QIcon &icon, QString type );
         void addLibraryItem( LibraryItem* item );
 

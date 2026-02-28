@@ -5,6 +5,7 @@
 
 #include "treeitem.h"
 #include "mainwindow.h"
+#include "thememanager.h"
 
 TreeItem::TreeItem( TreeItem* parent, QString name, QString nameTr, QString compType, treItemType_t itemType, const QIcon &icon, bool custom  )
         : QTreeWidgetItem()
@@ -38,46 +39,71 @@ void TreeItem::setItemType( treItemType_t itemType )
     if( itemType == component )
     {
         setFlags( QFlag( Qt::ItemIsSelectable | Qt::ItemIsEnabled | Qt::ItemIsDragEnabled ) );
-
         if( icon( 0 ).isNull() ) setSizeHint( 0, QSize( 100, 14*scale ) );
-
-        if( m_isCustom ) setForeground( 0, QColor( 80, 90, 110 ) );
-        else             setForeground( 0, QColor( 100, 90, 60 ) );
-
         font.setPixelSize( 11*scale );
     }
-    else   // Is Category
+    else
     {
         setChildIndicatorPolicy( TreeItem::ShowIndicator );
         setFlags( QFlag( Qt::ItemIsSelectable | Qt::ItemIsEnabled | Qt::ItemIsDropEnabled | Qt::ItemIsDragEnabled ) );
 
         if( itemType == categ_MAIN )
         {
-            if( m_isCustom ){
-                setForeground( 0, QColor( 50, 60, 80 ) );
-                setBackground( 0, QBrush(QColor(220, 235, 240)) );
-            }else{
-                setForeground( 0, QColor( 75, 70, 10 ) );
-                setBackground( 0, QBrush(QColor(220, 240, 235)) );
-            }
             setSizeHint( 0, QSize(100, 30*scale) );
             font.setPixelSize( 13*scale );
         }
         else if( itemType == categ_CHILD )
         {
-            if( m_isCustom ){
-                setForeground( 0, QColor( 70, 80, 100 ) );
-                setBackground( 0, QBrush(QColor( 230, 245, 250)) );
-            }else{
-                setForeground( 0, QColor( 90, 80, 50 ) );
-                setBackground( 0, QBrush(QColor( 230, 250, 245)) );
-            }
             if( icon( 0 ).isNull() ) setSizeHint( 0, QSize(100, 16*scale) );
             else                     setSizeHint( 0, QSize(100, 20*scale) );
             font.setPixelSize( 12*scale );
         }
     }
     setFont( 0, font );
+    applyColors();
+}
+
+void TreeItem::refreshColors()
+{
+    applyColors();
+}
+
+void TreeItem::applyColors()
+{
+    bool isDark = ThemeManager::self()->isDark();
+
+    if( m_itemType == component )
+    {
+        if( isDark ) setForeground( 0, QBrush() );
+        else if( m_isCustom ) setForeground( 0, QColor( 80, 90, 110 ) );
+        else                  setForeground( 0, QColor( 100, 90, 60 ) );
+    }
+    else if( m_itemType == categ_MAIN )
+    {
+        if( isDark ){
+            setForeground( 0, QBrush() );
+            setBackground( 0, QBrush() );
+        }else if( m_isCustom ){
+            setForeground( 0, QColor( 50, 60, 80 ) );
+            setBackground( 0, QBrush(QColor(220, 235, 240)) );
+        }else{
+            setForeground( 0, QColor( 75, 70, 10 ) );
+            setBackground( 0, QBrush(QColor(220, 240, 235)) );
+        }
+    }
+    else if( m_itemType == categ_CHILD )
+    {
+        if( isDark ){
+            setForeground( 0, QBrush() );
+            setBackground( 0, QBrush() );
+        }else if( m_isCustom ){
+            setForeground( 0, QColor( 70, 80, 100 ) );
+            setBackground( 0, QBrush(QColor( 230, 245, 250)) );
+        }else{
+            setForeground( 0, QColor( 90, 80, 50 ) );
+            setBackground( 0, QBrush(QColor( 230, 250, 245)) );
+        }
+    }
 }
 
 void TreeItem::setItemExpanded( bool e )
@@ -115,4 +141,15 @@ QString TreeItem::toString( QString indent )
     if( m_itemType > component ) catStr += indent+"</category>\n";
 
     return catStr;
+}
+
+void TreeItem::updateIcon()
+{
+    if( m_iconFile.isEmpty() ) return;
+
+    // Resolve icon path based on current theme
+    QString iconPath = ThemeManager::self()->iconPath( m_iconFile );
+    QPixmap ic( iconPath );
+    QIcon ico( ic );
+    setIcon( 0, ico );
 }

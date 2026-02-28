@@ -36,6 +36,8 @@ enum Langs {
 //    Turkish
 };
 
+enum class Theme;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -72,6 +74,9 @@ class MainWindow : public QMainWindow
         int autoupdate() { return m_autoUpdt; }
         void setAutoUpdate( int a ) { m_autoUpdt = a; }
 
+        Theme theme() { return m_theme; }
+        void setTheme( Theme theme );
+
         int revision() { return m_revision; }
 
         QString getHelp( QString name, bool save=true );
@@ -96,6 +101,7 @@ class MainWindow : public QMainWindow
     private slots:
         void searchChanged();
         void clearSearch();
+        void updateIcons();
 
     private:
         void createWidgets();
@@ -103,6 +109,7 @@ class MainWindow : public QMainWindow
         QString getFilePath( QString filename, QString directory );
 
         Langs m_lang;
+        Theme m_theme;
 
         bool m_blocked;
 

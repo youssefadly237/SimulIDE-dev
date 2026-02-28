@@ -1,1 +1,12 @@
 resources/qm/*.*
+build_XX/
+*.o
+moc_*.cpp
+ui_*.h
+.qmake.stash
+Makefile
+qrc_*.cpp
+*.pro.user
+*.pro.user.*
+build/
+executables/

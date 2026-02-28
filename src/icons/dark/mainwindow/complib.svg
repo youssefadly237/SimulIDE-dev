@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="30" height="30" id="svg3330" version="1.1" ns1:version="1.2.2 (b0a8486541, 2022-12-01)" ns2:docname="complib.svg">
+  <ns0:defs id="defs3332">
+    <ns0:linearGradient gradientUnits="userSpaceOnUse" id="linearGradient1022-8-8-3-0-06-59" x2="0" y1="3.0069399" y2="11.02436">
+      <ns0:stop offset="0" id="stop3001-0-9-4-9-02" />
+      <ns0:stop offset="1" stop-color="#363636" id="stop3003-5-6-6-5-70" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns2:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns1:pageopacity="0.0" ns1:pageshadow="2" ns1:zoom="45.254834" ns1:cx="15.545301" ns1:cy="12.750019" ns1:document-units="px" ns1:current-layer="capa1" showgrid="true" ns1:showpageshadow="false" ns1:window-width="1920" ns1:window-height="1024" ns1:window-x="0" ns1:window-y="0" ns1:window-maximized="1" ns1:snap-bbox="true" ns1:pagecheckerboard="0" ns1:deskcolor="#d1d1d1">
+    <ns1:grid type="xygrid" id="grid2990" empspacing="5" visible="true" enabled="true" snapvisiblegridlinesonly="true" />
+  </ns2:namedview>
+  <ns0:metadata id="metadata3335">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g ns1:label="Capa 1" ns1:groupmode="layer" id="capa1" transform="translate(0,-1028.3622)">
+    <ns0:path style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.8;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.3125;marker:none;enable-background:accumulate" d="m 12.5,1029.3622 -2.625,2.625 v 14.4375 l 2.625,2.625 h 13.125 l 2.625,-2.625 v -14.4375 l -2.625,-2.625 z m 1.3125,2.625 h 10.5 l 1.3125,1.3125 v 11.8125 l -1.3125,1.3125 h -10.5 L 12.5,1045.1122 v -11.8125 z m -5.25,1.3125 -2.625,2.625 v 14.4375 l 2.625,2.625 h 13.125 l 2.625,-2.625 H 20.375 9.875 l -1.3125,-1.3125 v -11.8125 z m -3.9375,3.9375 -2.625,2.625 v 14.4375 l 2.625,2.625 H 17.75 l 2.625,-2.625 h -3.9375 -10.5 l -1.3125,-1.3125 v -11.8125 z" id="path3048" ns2:nodetypes="cccccccccccccccccccccccccccccccccccccccc" />
+    <ns0:path style="opacity:0.8;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.168753;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="m 21.854207,1033.3156 h -5.561851 l -0.0022,1.3289 h -2.245769 v 1.6874 h 2.245808 v 2.0452 h -2.245808 v 1.6876 h 2.245808 v 2.1831 h -2.245808 v 1.6876 h 2.245808 v 1.1919 h 5.558832 v -1.1919 h 2.32059 v -1.6876 h -2.320553 v -2.1831 h 2.320553 v -1.6876 h -2.320553 v -2.0452 h 2.320553 v -1.6874 h -2.320553 z" id="path496" ns2:nodetypes="ccccccccccccccccccccccccccccc" />
+  </ns0:g>
+</ns0:svg>

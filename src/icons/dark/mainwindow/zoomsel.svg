@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="22" height="22" id="svg6662" version="1.1" ns1:version="0.92.5 (2060ec1f9f, 2020-04-08)" ns2:docname="zoomsel.svg">
+  <ns0:defs id="defs6664">
+    <ns0:linearGradient y2="11.02436" y1="3.0069399" x2="0" id="linearGradient1022-8-8-3-0-27" gradientUnits="userSpaceOnUse">
+      <ns0:stop id="stop3001-0-9-4-6" offset="0" />
+      <ns0:stop id="stop3003-5-6-6-01" stop-color="#363636" offset="1" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns2:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns1:pageopacity="0.0" ns1:pageshadow="2" ns1:zoom="22.4" ns1:cx="6.703574" ns1:cy="12.749564" ns1:document-units="px" ns1:current-layer="capa1" showgrid="true" ns1:showpageshadow="false" ns1:window-width="1920" ns1:window-height="1019" ns1:window-x="0" ns1:window-y="0" ns1:window-maximized="1" ns1:snap-global="true">
+    <ns1:grid type="xygrid" id="grid4144" />
+  </ns2:namedview>
+  <ns0:metadata id="metadata6667">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g ns1:label="Capa 1" ns1:groupmode="layer" id="capa1" transform="translate(0,-1030.3622)">
+    <ns0:path style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 11,1035.3622 h 3 v 3 z" id="path885-7" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 5,1038.3622 v -3 h 3 z" id="path885-8-5" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="M 8,1044.3622 H 5 v -3 z" id="path885-5-3" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 14,1041.3622 v 3 h -3 z" id="path885-9-8" ns1:connector-curvature="0" />
+    <ns0:rect style="opacity:0.6;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" id="rect826-6" width="4.9999995" height="5.0000811" x="7" y="1037.3622" />
+    <ns0:path ns2:nodetypes="cccccccccccccccccccc" ns1:connector-curvature="0" id="path6323" d="m 4,1032.3622 -2,2 0,11 2,2 11,0 5,5 2,-2 -5,-5 0,-10.5 -2.5,-2.5 z m 1,2 9,0 1,1 0,9 -1,1 -9,0 -1,-1 0,-9 z" style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.6;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;marker:none;enable-background:accumulate" />
+    <ns0:path style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.7;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;marker:none;enable-background:accumulate" d="m 4,1031.3622 -2,2 0,11 2,2 11,0 5,5 2,-2 -5,-5 0,-10.5 -2.5,-2.5 z m 1,2 9,0 1,1 0,9 -1,1 -9,0 -1,-1 0,-9 z" id="rect4518" ns1:connector-curvature="0" ns2:nodetypes="cccccccccccccccccccc" />
+    <ns0:rect style="opacity:0.7;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" id="rect826" width="4.9999995" height="5.0000434" x="7.0000005" y="1036.3622" />
+    <ns0:path style="fill:#ffffff;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;fill-opacity:1;opacity:0.7;stroke-miterlimit:4;stroke-dasharray:none" d="m 11,1034.3622 h 3 v 3 z" id="path885" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.7;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 5,1037.3622 v -3 h 3 z" id="path885-8" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.7;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="M 8,1043.3622 H 5 v -3 z" id="path885-5" ns1:connector-curvature="0" />
+    <ns0:path style="opacity:0.7;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" d="m 14,1040.3622 v 3 h -3 z" id="path885-9" ns1:connector-curvature="0" />
+  </ns0:g>
+</ns0:svg>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="22" height="22" id="svg6662" version="1.1" ns1:version="0.92.5 (2060ec1f9f, 2020-04-08)" ns2:docname="vflip.svg">
+  <ns0:defs id="defs6664">
+    <ns0:linearGradient y2="11.02436" y1="3.0069399" x2="0" id="linearGradient1022-8-8-3-0-1-1" gradientUnits="userSpaceOnUse">
+      <ns0:stop id="stop3001-0-9-4-2-4" offset="0" />
+      <ns0:stop id="stop3003-5-6-6-2-15" stop-color="#363636" offset="1" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns2:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns1:pageopacity="0.0" ns1:pageshadow="2" ns1:zoom="11.2" ns1:cx="2.0082524" ns1:cy="7.5662684" ns1:document-units="px" ns1:current-layer="capa1" showgrid="true" ns1:showpageshadow="false" ns1:window-width="1920" ns1:window-height="1019" ns1:window-x="0" ns1:window-y="0" ns1:window-maximized="1" width="22px">
+    <ns1:grid type="xygrid" id="grid4139" />
+  </ns2:namedview>
+  <ns0:metadata id="metadata6667">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g ns1:label="Capa 1" ns1:groupmode="layer" id="capa1" transform="translate(0,-1030.3622)">
+    <ns0:path style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.6;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.6666972;marker:none;enable-background:accumulate" d="m 11.00695,1031.3622 -5.0000064,5 0,3 5.0000064,-5 4.999991,5 0,-3 z m -0.0075,4.9986 -0.99258,1.0014 0,10 1.000005,1 0.999989,-1 0,-10 z m -4.9925814,9.0014 0,3 5.0000064,5 4.999991,-5 0,-3 -4.999991,5 z" id="path6476" ns1:connector-curvature="0" ns2:nodetypes="ccccccccccccccccccccc" />
+    <ns0:path ns2:nodetypes="ccccccccccccccccccccc" ns1:connector-curvature="0" id="path6851" d="m 11.006875,1030.3622 -5.0000064,5 0,3 5.0000064,-5 4.999991,5 0,-3 z m -0.0075,4.9986 -0.99258,1.0014 0,10 1.000005,1 0.999989,-1 0,-10 z m -4.9925814,9.0014 0,3 5.0000064,5 4.999991,-5 0,-3 -4.999991,5 z" style="color:#000000;display:inline;overflow:visible;visibility:visible;opacity:0.7;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;marker:none;enable-background:accumulate" />
+  </ns0:g>
+</ns0:svg>

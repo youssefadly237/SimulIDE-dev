@@ -22,6 +22,7 @@
 #include "installer.h"
 #include "chip.h"
 #include "utils.h"
+#include "thememanager.h"
 
 #include "esp32.h"
 
@@ -43,7 +44,7 @@ ComponentList::ComponentList( QWidget* parent )
     viewport()->setAcceptDrops( true );
 
     float scale = MainWindow::self()->fontScale();
-    setIndentation( 6*scale );
+    setIndentation( 14*scale );
     setRootIsDecorated( true );
     setCursor( Qt::OpenHandCursor );
     headerItem()->setHidden( true );
@@ -53,6 +54,9 @@ ComponentList::ComponentList( QWidget* parent )
 
     connect( this, &ComponentList::itemPressed,
              this, &ComponentList::slotItemClicked );
+
+    connect( ThemeManager::self(), &ThemeManager::themeChanged,
+             this, &ComponentList::slotThemeChanged );
 }
 ComponentList::~ComponentList(){}
 
@@ -163,14 +167,22 @@ void ComponentList::addLibraryItem( LibraryItem* item )
 
     QString icon = item->iconfile();
     QString iconFile = MainWindow::self()->getDataFilePath("images/"+icon );
-    if( !QFile::exists( iconFile ) ) iconFile = ":/"+icon; // Image not in simulide data folder, use hardcoded image
+    bool useThemeIcon = false;
+    if( !QFile::exists( iconFile ) )
+    {
+        iconFile = ThemeManager::self()->iconPath(icon);
+        useThemeIcon = true;
+    }
 
     if( item->createItemFnPtr() )
     {
         TreeItem* catItem = getCategory( category );
-        if( catItem ) addItem( item->name(), catItem, iconFile, item->type() );
+        if( catItem ) addItem( item->name(), catItem, iconFile, item->type(), useThemeIcon ? icon : "" );
     }
-    else addCategory( item->name(), item->type(), category, iconFile );
+    else{
+        TreeItem* catItem = addCategory( item->name(), item->type(), category, iconFile );
+        if( catItem && useThemeIcon ) catItem->setIconFile( icon );
+    }
 }
 
 void ComponentList::LoadCompSetAt( QDir compSetDir )
@@ -307,9 +319,21 @@ QString ComponentList::getIcon( QString folder, QString name )
 
 void ComponentList::addItem( QString caption, TreeItem* catItem, QString icon, QString type )
 {
+    addItem( caption, catItem, icon, type, "" );
+}
+
+void ComponentList::addItem( QString caption, TreeItem* catItem, QString icon, QString type, QString originalIcon )
+{
     QPixmap ic( icon );
     QIcon ico( ic );
     addItem( caption, catItem, ico, type );
+
+    if( !originalIcon.isEmpty() )
+    {
+        QString name = ( type == "Subcircuit" || type == "MCU" || type == "QemuDevice" ) ? caption.split( "???" ).first() : type;
+        TreeItem* item = m_components.value( name );
+        if( item ) item->setIconFile( originalIcon );
+    }
 }
 
 void ComponentList::addItem( QString caption, TreeItem* catItem, QIcon &icon, QString type )
@@ -576,4 +600,21 @@ void ComponentList::writeSettings()
     treeStr += "</comptree>\n";
 
     Circuit::self()->saveString( m_listFile, treeStr );
+}
+
+void ComponentList::slotThemeChanged( bool isDark )
+{
+    Q_UNUSED( isDark )
+
+    for( TreeItem* catItem : m_categoryList )
+    {
+        catItem->refreshColors();
+        catItem->updateIcon();
+    }
+    for( TreeItem* compItem : m_components )
+    {
+        compItem->refreshColors();
+        compItem->updateIcon();
+    }
+    viewport()->update();
 }

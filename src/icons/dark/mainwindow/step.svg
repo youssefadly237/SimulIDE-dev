@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:ns4="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="22" height="22" id="svg6662" version="1.1" ns1:version="0.92.5 (2060ec1f9f, 2020-04-08)" ns2:docname="step.svg" ns1:export-filename="/home/rafa/Desktop/go22/go-next.png" ns1:export-xdpi="90" ns1:export-ydpi="90">
+  <ns0:defs id="defs6664">
+    <ns0:linearGradient y2="11.02436" y1="3.0069399" x2="0" id="linearGradient1022-8-8-3-0-1-2" gradientUnits="userSpaceOnUse">
+      <ns0:stop id="stop3001-0-9-4-2-8" offset="0" />
+      <ns0:stop id="stop3003-5-6-6-2-2" stop-color="#363636" offset="1" />
+    </ns0:linearGradient>
+  </ns0:defs>
+  <ns2:namedview id="base" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" ns1:pageopacity="0.0" ns1:pageshadow="2" ns1:zoom="15.999999" ns1:cx="9.2499972" ns1:cy="16.1875" ns1:document-units="px" ns1:current-layer="capa1" showgrid="true" ns1:showpageshadow="false" ns1:window-width="1920" ns1:window-height="1049" ns1:window-x="1920" ns1:window-y="0" ns1:window-maximized="1" ns1:snap-bbox="true" width="22px">
+    <ns1:grid type="xygrid" id="grid3001" empspacing="5" visible="true" enabled="true" snapvisiblegridlinesonly="true" />
+  </ns2:namedview>
+  <ns0:metadata id="metadata6667">
+    <rdf:RDF>
+      <ns4:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </ns4:Work>
+    </rdf:RDF>
+  </ns0:metadata>
+  <ns0:g ns1:label="Capa 1" ns1:groupmode="layer" id="capa1" transform="translate(0,-1030.3622)">
+    <ns0:path ns2:nodetypes="ccccccc" ns1:connector-curvature="0" id="path3068" d="m 7,1036.3622 6,6 -6,6 2,2 8,-8 -8,-8 z" style="opacity:0.6;color:#000000;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.6666972;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+    <ns0:path style="opacity:0.7;color:#000000;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;marker:none;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" d="m 7,1035.3622 6,6 -6,6 2,2 8,-8 -8,-8 z" id="path3060" ns1:connector-curvature="0" ns2:nodetypes="ccccccc" />
+  </ns0:g>
+</ns0:svg>

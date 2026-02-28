@@ -20,6 +20,7 @@
 #include "currentwidget.h"
 #include "infowidget.h"
 #include "about.h"
+#include "thememanager.h"
 #include "utils.h"
 
 CircuitWidget* CircuitWidget::m_pSelf = 0l;
@@ -89,6 +90,9 @@ CircuitWidget::CircuitWidget( QWidget *parent  )
     updateRecentFileActions();
     createToolBars();
 
+    connect( ThemeManager::self(), &ThemeManager::themeChanged,
+             this, &CircuitWidget::updateIcons );
+
     m_lastCircDir = MainWindow::self()->settings()->value("lastCircDir").toByteArray();
     if( m_lastCircDir.isEmpty() )
     {
@@ -130,68 +134,68 @@ void CircuitWidget::createActions()
                  this,              &CircuitWidget::openRecentFile, Qt::UniqueConnection );
     }
 
-    newCircAct = new QAction( QIcon(":/new.svg"), tr("New C&ircuit\tCtrl+N"), this);
+    newCircAct = new QAction( ThemeManager::self()->icon("new.svg"), tr("New C&ircuit\tCtrl+N"), this);
     newCircAct->setStatusTip( tr("Create a new Circuit"));
     connect( newCircAct, &QAction::triggered,
                    this, &CircuitWidget::newCircuit, Qt::UniqueConnection );
 
-    openCircAct = new QAction( QIcon(":/open.svg"), tr("&Open Circuit\tCtrl+O"), this);
+    openCircAct = new QAction( ThemeManager::self()->icon("open.svg"), tr("&Open Circuit\tCtrl+O"), this);
     openCircAct->setStatusTip( tr("Open an existing Circuit"));
     connect( openCircAct, &QAction::triggered,
                     this, &CircuitWidget::openCirc, Qt::UniqueConnection );
 
-    saveCircAct = new QAction( QIcon(":/save.svg"), tr("&Save Circuit\tCtrl+S"), this);
+    saveCircAct = new QAction( ThemeManager::self()->icon("save.svg"), tr("&Save Circuit\tCtrl+S"), this);
     saveCircAct->setStatusTip( tr("Save the Circuit to disk"));
     connect( saveCircAct, &QAction::triggered,
                     this, QOverload<>::of(&CircuitWidget::saveCirc), Qt::UniqueConnection );
 
-    saveCircAsAct = new QAction( QIcon(":/saveas.svg"),tr("Save Circuit &As...\tCtrl+Shift+S"), this);
+    saveCircAsAct = new QAction( ThemeManager::self()->icon("saveas.svg"),tr("Save Circuit &As...\tCtrl+Shift+S"), this);
     saveCircAsAct->setStatusTip( tr("Save the Circuit under a new name"));
     connect( saveCircAsAct, &QAction::triggered,
                       this, &CircuitWidget::saveCircAs, Qt::UniqueConnection );
 
-    zoomFitAct = new QAction( QIcon(":/zoomfit.svg"),tr("Zoom to fit"), this);
+    zoomFitAct = new QAction( ThemeManager::self()->icon("zoomfit.svg"),tr("Zoom to fit"), this);
     zoomFitAct->setStatusTip( tr("Zoom Circuit to fit all components"));
     connect( zoomFitAct, &QAction::triggered,
             CircuitView::self(), &CircuitView::zoomToFit, Qt::UniqueConnection );
 
-    zoomSelAct = new QAction( QIcon(":/zoomsel.svg"),tr("Zoom to selected"), this);
+    zoomSelAct = new QAction( ThemeManager::self()->icon("zoomsel.svg"),tr("Zoom to selected"), this);
     zoomSelAct->setStatusTip( tr("Zoom Circuit to fit all selected components"));
     connect( zoomSelAct, &QAction::triggered,
             CircuitView::self(), &CircuitView::zoomSelected, Qt::UniqueConnection );
 
-    zoomOneAct = new QAction( QIcon(":/zoomone.svg"),tr("Zoom to Scale 1"), this);
+    zoomOneAct = new QAction( ThemeManager::self()->icon("zoomone.svg"),tr("Zoom to Scale 1"), this);
     zoomOneAct->setStatusTip( tr("Zoom Circuit to Scale 1:1"));
     connect( zoomOneAct, &QAction::triggered,
              CircuitView::self(), &CircuitView::zoomOne, Qt::UniqueConnection );
 
-    powerCircAct = new QAction( QIcon(":/poweroff.png"),tr("Start Simulation"), this);
+    powerCircAct = new QAction( ThemeManager::self()->icon("poweroff.png"),tr("Start Simulation"), this);
     powerCircAct->setStatusTip(tr("Start Simulation"));
     powerCircAct->setIconText("Off");
     connect( powerCircAct, &QAction::triggered,
                      this, &CircuitWidget::powerCirc, Qt::UniqueConnection );
 
-    pauseSimAct = new QAction( QIcon(":/pausesim.png"),tr("Pause Simulation"), this);
+    pauseSimAct = new QAction( ThemeManager::self()->icon("pausesim.png"),tr("Pause Simulation"), this);
     pauseSimAct->setStatusTip(tr("Pause Simulation"));
     connect( pauseSimAct, &QAction::triggered,
              this, &CircuitWidget::pauseCirc, Qt::UniqueConnection );
 
-    settAppAct = new QAction( QIcon(":/config.svg"),tr("Settings"), this);
+    settAppAct = new QAction( ThemeManager::self()->icon("config.svg"),tr("Settings"), this);
     settAppAct->setStatusTip(tr("Settings"));
     connect( settAppAct, &QAction::triggered,
                    this, &CircuitWidget::settApp, Qt::UniqueConnection );
 
-    infoAct = new QAction( QIcon(":/help.svg"),tr("SimulIDE Website"), this);
+    infoAct = new QAction( ThemeManager::self()->icon("help.svg"),tr("SimulIDE Website"), this);
     infoAct->setStatusTip(tr("SimulIDE Website"));
     connect( infoAct, &QAction::triggered,
                 this, &CircuitWidget::openInfo, Qt::UniqueConnection );
     
-    aboutAct = new QAction( QIcon(":/about.svg"),tr("About SimulIDE"), this);
+    aboutAct = new QAction( ThemeManager::self()->icon("about.svg"),tr("About SimulIDE"), this);
     aboutAct->setStatusTip(tr("About SimulIDE"));
     connect( aboutAct, &QAction::triggered,
                  this, &CircuitWidget::about, Qt::UniqueConnection );
     
-    aboutQtAct = new QAction( QIcon(":/about.svg"),tr("About Qt"), this);
+    aboutQtAct = new QAction( ThemeManager::self()->icon("about.svg"),tr("About Qt"), this);
     aboutQtAct->setStatusTip(tr("About Qt"));
     connect( aboutQtAct, &QAction::triggered,
                    qApp, &QApplication::aboutQt, Qt::UniqueConnection );
@@ -211,12 +215,12 @@ void CircuitWidget::createToolBars()
     m_circToolBar.addSeparator();//..........................
 
     for( int i=0; i<MaxRecentFiles; i++ ) m_fileMenu.addAction( recentFileActs[i] );
-    QToolButton* fileButton = new QToolButton( this );
-    fileButton->setToolTip( tr("Last Circuits") );
-    fileButton->setMenu( &m_fileMenu );
-    fileButton->setIcon( QIcon(":/lastfiles.svg") );
-    fileButton->setPopupMode( QToolButton::InstantPopup );
-    m_circToolBar.addWidget( fileButton );
+    m_fileButton = new QToolButton( this );
+    m_fileButton->setToolTip( tr("Last Circuits") );
+    m_fileButton->setMenu( &m_fileMenu );
+    m_fileButton->setIcon( ThemeManager::self()->icon("lastfiles.svg") );
+    m_fileButton->setPopupMode( QToolButton::InstantPopup );
+    m_circToolBar.addWidget( m_fileButton );
 
     m_circToolBar.addAction( newCircAct );
 
@@ -254,12 +258,12 @@ void CircuitWidget::createToolBars()
     m_infoMenu.addAction( aboutAct );
     m_infoMenu.addAction( aboutQtAct );
 
-    QToolButton* infoButton = new QToolButton( this );
-    infoButton->setToolTip( tr("Info") );
-    infoButton->setMenu( &m_infoMenu );
-    infoButton->setIcon( QIcon(":/help.svg") );
-    infoButton->setPopupMode( QToolButton::InstantPopup );
-    m_circToolBar.addWidget( infoButton );
+    m_infoButton = new QToolButton( this );
+    m_infoButton->setToolTip( tr("Info") );
+    m_infoButton->setMenu( &m_infoMenu );
+    m_infoButton->setIcon( ThemeManager::self()->icon("help.svg") );
+    m_infoButton->setPopupMode( QToolButton::InstantPopup );
+    m_circToolBar.addWidget( m_infoButton );
     
     m_circToolBar.addSeparator();//..........................
 }
@@ -390,11 +394,11 @@ void CircuitWidget::powerCirc()
 
 void CircuitWidget::powerCircOn()
 {
-    powerCircAct->setIcon( QIcon(":/poweron.png") );
+    powerCircAct->setIcon( ThemeManager::self()->icon("poweron.png") );
     powerCircAct->setText(tr("Stop Simulation"));
     powerCircAct->setEnabled( true );
     powerCircAct->setIconText("On");
-    pauseSimAct->setIcon( QIcon(":/pausesim.png") );
+    pauseSimAct->setIcon( ThemeManager::self()->icon("pausesim.png") );
     pauseSimAct->setEnabled( true );
     MainWindow::self()->setState("▶");
     setMsg( " "+tr("Running")+" ", 0 );
@@ -406,7 +410,7 @@ void CircuitWidget::powerCircOff()
 {
     if( Simulator::self()->isRunning() ) Simulator::self()->stopSim();
 
-    powerCircAct->setIcon( QIcon(":/poweroff.png") );
+    powerCircAct->setIcon( ThemeManager::self()->icon("poweroff.png") );
     powerCircAct->setText(tr("Start Simulation"));
     powerCircAct->setIconText("Off");
     powerCircAct->setEnabled( true );
@@ -423,7 +427,7 @@ void CircuitWidget::powerCircDebug()
 {
     if( Simulator::self()->isRunning() ) Simulator::self()->stopSim();
 
-    powerCircAct->setIcon( QIcon(":/powerdeb.png") );
+    powerCircAct->setIcon( ThemeManager::self()->icon("powerdeb.png") );
     powerCircAct->setIconText("Debug");
     powerCircAct->setEnabled( false );
     pauseSimAct->setEnabled( false );
@@ -465,8 +469,8 @@ void CircuitWidget::pauseCirc()
         setMsg( " "+tr("Paused")+" ", 1 );
         MainWindow::self()->setState("❚❚");
         pauseSimAct->setText(tr("Resume Simulation"));
-        pauseSimAct->setIcon( QIcon(":/simpaused.png") );
-        powerCircAct->setIcon( QIcon(":/poweroff.png") );
+        pauseSimAct->setIcon( ThemeManager::self()->icon("simpaused.png") );
+        powerCircAct->setIcon( ThemeManager::self()->icon("poweroff.png") );
         powerCircAct->setIconText("Off");
     }
     else if( Simulator::self()->isPaused() )
@@ -475,8 +479,8 @@ void CircuitWidget::pauseCirc()
         setMsg( " "+tr("Running")+" ", 0 );
         MainWindow::self()->setState("▶");
         pauseSimAct->setText(tr("Pause Simulation"));
-        pauseSimAct->setIcon( QIcon(":/pausesim.png") );
-        powerCircAct->setIcon( QIcon(":/poweron.png") );
+        pauseSimAct->setIcon( ThemeManager::self()->icon("pausesim.png") );
+        powerCircAct->setIcon( ThemeManager::self()->icon("poweron.png") );
         powerCircAct->setIconText("On");
     }
 }
@@ -549,6 +553,34 @@ void CircuitWidget::updateRecentFileActions()
         recentFileActs[i]->setVisible( true );
     }
     for( int i=numRecentFiles; i<MaxRecentFiles; i++ ) recentFileActs[i]->setVisible(false);
+}
+
+void CircuitWidget::updateIcons()
+{
+    newCircAct->setIcon(    ThemeManager::self()->icon("new.svg") );
+    openCircAct->setIcon(   ThemeManager::self()->icon("open.svg") );
+    saveCircAct->setIcon(   ThemeManager::self()->icon("save.svg") );
+    saveCircAsAct->setIcon( ThemeManager::self()->icon("saveas.svg") );
+    zoomFitAct->setIcon(    ThemeManager::self()->icon("zoomfit.svg") );
+    zoomSelAct->setIcon(    ThemeManager::self()->icon("zoomsel.svg") );
+    zoomOneAct->setIcon(    ThemeManager::self()->icon("zoomone.svg") );
+    settAppAct->setIcon(    ThemeManager::self()->icon("config.svg") );
+    infoAct->setIcon(       ThemeManager::self()->icon("help.svg") );
+    aboutAct->setIcon(      ThemeManager::self()->icon("about.svg") );
+    aboutQtAct->setIcon(    ThemeManager::self()->icon("about.svg") );
+
+    m_fileButton->setIcon( ThemeManager::self()->icon("lastfiles.svg") );
+    m_infoButton->setIcon( ThemeManager::self()->icon("help.svg") );
+
+    // Restore power/pause icons based on current simulation state
+    QString state = powerCircAct->iconText();
+    if     ( state == "On"    ) powerCircAct->setIcon( ThemeManager::self()->icon("poweron.png") );
+    else if( state == "Debug" ) powerCircAct->setIcon( ThemeManager::self()->icon("powerdeb.png") );
+    else                         powerCircAct->setIcon( ThemeManager::self()->icon("poweroff.png") );
+
+    if( Simulator::self()->isPaused() )
+         pauseSimAct->setIcon( ThemeManager::self()->icon("simpaused.png") );
+    else pauseSimAct->setIcon( ThemeManager::self()->icon("pausesim.png") );
 }
 
 #include "moc_circuitwidget.cpp"

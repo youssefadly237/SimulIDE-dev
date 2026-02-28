@@ -36,15 +36,21 @@ class TreeItem : public QTreeWidgetItem
         //void setItemHidden( bool h );
 
         void setItemType( treItemType_t itemType );
+        void refreshColors();
+        void updateIcon();
+
+        void setIconFile( QString iconFile ) { m_iconFile = iconFile; }
 
         QString toString( QString indent="" );
 
     private:
+        void applyColors();
 
         QString m_name;
         QString m_nameTr;
         QString m_compType;
         QString m_shortcut;
+        QString m_iconFile;
 
         bool m_isCustom;
         bool m_expanded;
